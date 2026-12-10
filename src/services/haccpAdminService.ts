@@ -8,7 +8,7 @@ import { generateAgentKey } from '../lib/haccp/agentKey';
  */
 
 const AGENT_SELECT = {
-  agent_id: true, agent_nm: true, key_prefix: true, use_yn: true,
+  company_cd: true, agent_id: true, agent_nm: true, key_prefix: true, use_yn: true,
   last_seen_dt: true, last_ip: true, agent_ver: true, create_by: true, create_dt: true,
 } as const;
 
