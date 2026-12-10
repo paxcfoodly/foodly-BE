@@ -107,7 +107,16 @@ export const ModelName = {
   TbBatchLog: 'TbBatchLog',
   TbNotice: 'TbNotice',
   TbSysSetting: 'TbSysSetting',
-  TbDataHistory: 'TbDataHistory'
+  TbDataHistory: 'TbDataHistory',
+  TbHaccpAgent: 'TbHaccpAgent',
+  TbHaccpSensor: 'TbHaccpSensor',
+  TbHaccpMeasurement: 'TbHaccpMeasurement',
+  TbHaccpConfig: 'TbHaccpConfig',
+  TbHaccpInfra: 'TbHaccpInfra',
+  TbHaccpLimitDtl: 'TbHaccpLimitDtl',
+  TbHaccpProduct: 'TbHaccpProduct',
+  TbHaccpProcess: 'TbHaccpProcess',
+  TbHaccpApiLog: 'TbHaccpApiLog'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1108,6 +1117,196 @@ export const TbDataHistoryScalarFieldEnum = {
 export type TbDataHistoryScalarFieldEnum = (typeof TbDataHistoryScalarFieldEnum)[keyof typeof TbDataHistoryScalarFieldEnum]
 
 
+export const TbHaccpAgentScalarFieldEnum = {
+  company_cd: 'company_cd',
+  agent_id: 'agent_id',
+  agent_nm: 'agent_nm',
+  key_hash: 'key_hash',
+  key_prefix: 'key_prefix',
+  use_yn: 'use_yn',
+  last_seen_dt: 'last_seen_dt',
+  last_ip: 'last_ip',
+  agent_ver: 'agent_ver',
+  create_by: 'create_by',
+  create_dt: 'create_dt',
+  update_by: 'update_by',
+  update_dt: 'update_dt'
+} as const
+
+export type TbHaccpAgentScalarFieldEnum = (typeof TbHaccpAgentScalarFieldEnum)[keyof typeof TbHaccpAgentScalarFieldEnum]
+
+
+export const TbHaccpSensorScalarFieldEnum = {
+  company_cd: 'company_cd',
+  sensor_seq: 'sensor_seq',
+  sensor_id: 'sensor_id',
+  agent_id: 'agent_id',
+  infra_id: 'infra_id',
+  limit_crtr_artcl_cd: 'limit_crtr_artcl_cd',
+  map_status: 'map_status',
+  last_value: 'last_value',
+  last_measured_dt: 'last_measured_dt',
+  last_received_dt: 'last_received_dt',
+  create_by: 'create_by',
+  create_dt: 'create_dt',
+  update_by: 'update_by',
+  update_dt: 'update_dt'
+} as const
+
+export type TbHaccpSensorScalarFieldEnum = (typeof TbHaccpSensorScalarFieldEnum)[keyof typeof TbHaccpSensorScalarFieldEnum]
+
+
+export const TbHaccpMeasurementScalarFieldEnum = {
+  company_cd: 'company_cd',
+  meas_id: 'meas_id',
+  agent_id: 'agent_id',
+  sensor_id: 'sensor_id',
+  client_msg_id: 'client_msg_id',
+  msrmt_vl: 'msrmt_vl',
+  measured_dt: 'measured_dt',
+  received_dt: 'received_dt',
+  infra_id: 'infra_id',
+  limit_crtr_artcl_cd: 'limit_crtr_artcl_cd',
+  process_id: 'process_id',
+  send_status: 'send_status',
+  retry_cnt: 'retry_cnt',
+  next_retry_dt: 'next_retry_dt',
+  last_error: 'last_error',
+  infra_data_no: 'infra_data_no',
+  brkw_yn: 'brkw_yn',
+  sent_dt: 'sent_dt',
+  imvct_cn: 'imvct_cn',
+  imvct_status: 'imvct_status',
+  imvct_by: 'imvct_by',
+  imvct_dt: 'imvct_dt',
+  update_dt: 'update_dt'
+} as const
+
+export type TbHaccpMeasurementScalarFieldEnum = (typeof TbHaccpMeasurementScalarFieldEnum)[keyof typeof TbHaccpMeasurementScalarFieldEnum]
+
+
+export const TbHaccpConfigScalarFieldEnum = {
+  company_cd: 'company_cd',
+  lcpmt_no: 'lcpmt_no',
+  api_key_enc: 'api_key_enc',
+  api_env: 'api_env',
+  use_yn: 'use_yn',
+  idle_timeout_min: 'idle_timeout_min',
+  last_sync_dt: 'last_sync_dt',
+  last_test_dt: 'last_test_dt',
+  last_test_ok: 'last_test_ok',
+  create_by: 'create_by',
+  create_dt: 'create_dt',
+  update_by: 'update_by',
+  update_dt: 'update_dt'
+} as const
+
+export type TbHaccpConfigScalarFieldEnum = (typeof TbHaccpConfigScalarFieldEnum)[keyof typeof TbHaccpConfigScalarFieldEnum]
+
+
+export const TbHaccpInfraScalarFieldEnum = {
+  company_cd: 'company_cd',
+  infra_id: 'infra_id',
+  infra_nm: 'infra_nm',
+  wkplc_nm: 'wkplc_nm',
+  ccp_type_cd: 'ccp_type_cd',
+  ccp_type_nm: 'ccp_type_nm',
+  infra_oprtng_yn: 'infra_oprtng_yn',
+  active_yn: 'active_yn',
+  limit_crtr_no: 'limit_crtr_no',
+  default_prdct_id: 'default_prdct_id',
+  idle_timeout_min: 'idle_timeout_min',
+  equip_cd: 'equip_cd',
+  synced_dt: 'synced_dt',
+  create_by: 'create_by',
+  create_dt: 'create_dt',
+  update_by: 'update_by',
+  update_dt: 'update_dt'
+} as const
+
+export type TbHaccpInfraScalarFieldEnum = (typeof TbHaccpInfraScalarFieldEnum)[keyof typeof TbHaccpInfraScalarFieldEnum]
+
+
+export const TbHaccpLimitDtlScalarFieldEnum = {
+  company_cd: 'company_cd',
+  limit_crtr_no: 'limit_crtr_no',
+  limit_crtr_artcl_cd: 'limit_crtr_artcl_cd',
+  limit_crtr_nm: 'limit_crtr_nm',
+  ccp_type_cd: 'ccp_type_cd',
+  rcd_drec_nm: 'rcd_drec_nm',
+  artcl_nm: 'artcl_nm',
+  infra_id: 'infra_id',
+  min_vl: 'min_vl',
+  max_vl: 'max_vl',
+  unit_nm: 'unit_nm',
+  event_yn: 'event_yn',
+  limit_crtr_yn: 'limit_crtr_yn',
+  active_yn: 'active_yn',
+  synced_dt: 'synced_dt',
+  create_by: 'create_by',
+  create_dt: 'create_dt',
+  update_by: 'update_by',
+  update_dt: 'update_dt'
+} as const
+
+export type TbHaccpLimitDtlScalarFieldEnum = (typeof TbHaccpLimitDtlScalarFieldEnum)[keyof typeof TbHaccpLimitDtlScalarFieldEnum]
+
+
+export const TbHaccpProductScalarFieldEnum = {
+  company_cd: 'company_cd',
+  prdct_id: 'prdct_id',
+  prdct_nm: 'prdct_nm',
+  prdct_type_nm: 'prdct_type_nm',
+  item_cd: 'item_cd',
+  active_yn: 'active_yn',
+  synced_dt: 'synced_dt',
+  create_by: 'create_by',
+  create_dt: 'create_dt',
+  update_by: 'update_by',
+  update_dt: 'update_dt'
+} as const
+
+export type TbHaccpProductScalarFieldEnum = (typeof TbHaccpProductScalarFieldEnum)[keyof typeof TbHaccpProductScalarFieldEnum]
+
+
+export const TbHaccpProcessScalarFieldEnum = {
+  company_cd: 'company_cd',
+  process_id: 'process_id',
+  infra_id: 'infra_id',
+  limit_crtr_no: 'limit_crtr_no',
+  prdct_id: 'prdct_id',
+  procs_data_no: 'procs_data_no',
+  status: 'status',
+  start_mode: 'start_mode',
+  end_mode: 'end_mode',
+  start_dt: 'start_dt',
+  end_dt: 'end_dt',
+  last_data_dt: 'last_data_dt',
+  start_by: 'start_by',
+  end_by: 'end_by',
+  error_msg: 'error_msg',
+  create_dt: 'create_dt',
+  update_dt: 'update_dt'
+} as const
+
+export type TbHaccpProcessScalarFieldEnum = (typeof TbHaccpProcessScalarFieldEnum)[keyof typeof TbHaccpProcessScalarFieldEnum]
+
+
+export const TbHaccpApiLogScalarFieldEnum = {
+  company_cd: 'company_cd',
+  log_id: 'log_id',
+  endpoint: 'endpoint',
+  req_params: 'req_params',
+  http_status: 'http_status',
+  resp_body: 'resp_body',
+  success_yn: 'success_yn',
+  duration_ms: 'duration_ms',
+  create_dt: 'create_dt'
+} as const
+
+export type TbHaccpApiLogScalarFieldEnum = (typeof TbHaccpApiLogScalarFieldEnum)[keyof typeof TbHaccpApiLogScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -1122,6 +1321,13 @@ export const NullableJsonNullValueInput = {
 } as const
 
 export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
+
+
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
 export const QueryMode = {
