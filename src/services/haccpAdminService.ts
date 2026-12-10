@@ -34,6 +34,8 @@ export async function listAgents() {
 }
 
 export async function updateAgent(agentId: number, input: { agent_nm?: unknown; use_yn?: unknown }, userId: string) {
+  // 경로 파라미터가 정수가 아니면 Prisma 검증 오류(500) 대신 404
+  if (!Number.isInteger(agentId)) throw new AppError('에이전트를 찾을 수 없습니다.', 404);
   const data: { agent_nm?: string; use_yn?: string; update_by: string } = { update_by: userId };
   if (input.agent_nm !== undefined) data.agent_nm = validateAgentNm(input.agent_nm);
   if (input.use_yn !== undefined) {

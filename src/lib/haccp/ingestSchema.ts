@@ -15,7 +15,7 @@ const bodySchema = z.object({
 const recordSchema = z.object({
   msg_id: z.string().min(1).max(100).optional(),
   sensor_id: z.string().min(1).max(100).regex(/^[A-Za-z0-9._:-]+$/, '영문·숫자·._:- 만 허용'),
-  value: z.union([z.number().finite(), z.string().min(1).max(50)]),
+  value: z.union([z.number().finite(), z.string().trim().min(1).max(50)]), // 공백뿐인 문자열 차단
   measured_at: z.string().regex(ISO_WITH_TZ, '타임존이 포함된 ISO8601 형식이어야 합니다'),
 });
 

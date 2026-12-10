@@ -81,6 +81,12 @@ describe('parseIngestBody', () => {
     expect(r.rejected.map((x) => x.index)).toEqual([1, 2, 3]);
   });
 
+  it('공백뿐인 문자열 value는 rejected, 앞뒤 공백은 제거해 저장', () => {
+    const r = parseIngestBody({ records: [rec({ value: '   ' }), rec({ value: ' Y ' })] }, NOW);
+    expect(r.ok && r.rejected.map((x) => x.index)).toEqual([0]);
+    expect(r.ok && r.valid.map((x) => x.value)).toEqual(['Y']);
+  });
+
   it('msg_id는 선택, 101자면 rejected', () => {
     const r = parseIngestBody({ records: [rec({ msg_id: 'm-1' }), rec({ msg_id: 'm'.repeat(101) })] }, NOW);
     expect(r.ok && r.valid[0].msg_id).toBe('m-1');

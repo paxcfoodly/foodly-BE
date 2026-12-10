@@ -75,6 +75,12 @@ describe('haccpAdminService', () => {
       await expect(svc.updateAgent(3, { use_yn: 'X' }, 'admin')).rejects.toMatchObject({ statusCode: 400 });
     });
 
+    it('id가 정수가 아니면 DB 조회 없이 404', async () => {
+      await expect(svc.updateAgent(Number('abc'), { use_yn: 'N' }, 'admin')).rejects.toMatchObject({ statusCode: 404 });
+      await expect(svc.updateAgent(1.5, { use_yn: 'N' }, 'admin')).rejects.toMatchObject({ statusCode: 404 });
+      expect(m.agentUpdateMany).not.toHaveBeenCalled();
+    });
+
     it('대상이 없으면(타사 포함) 404', async () => {
       m.agentUpdateMany.mockResolvedValue({ count: 0 });
       await expect(svc.updateAgent(99, { use_yn: 'N' }, 'admin')).rejects.toMatchObject({ statusCode: 404 });
