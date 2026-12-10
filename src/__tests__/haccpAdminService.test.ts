@@ -61,6 +61,7 @@ describe('haccpAdminService', () => {
     const sel = m.agentFindMany.mock.calls[0][0].select;
     expect(sel.key_hash).toBeUndefined();
     expect(sel.key_prefix).toBe(true);
+    expect(sel.company_cd).toBe(true); // 관리자 화면에서 회사 구분
   });
 
   describe('updateAgent', () => {

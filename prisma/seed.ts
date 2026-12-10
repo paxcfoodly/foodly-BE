@@ -257,6 +257,10 @@ const menus: MenuSeed[] = [
   { menu_id: 1105, parent_menu_id: 11, menu_nm: '시스템 설정', menu_url: '/system/settings', sort_order: 5, depth: 2 },
   { menu_id: 1106, parent_menu_id: 11, menu_nm: '로그관리', menu_url: '/system/logs', sort_order: 6, depth: 2 },
   { menu_id: 1107, parent_menu_id: 11, menu_nm: '공지사항', menu_url: '/system/notice', sort_order: 7, depth: 2 },
+
+  // 12. 스마트HACCP (foodly-BE#4) — 운영 반영: migrations-tenant/20261211_haccp_menu.sql
+  { menu_id: 12, parent_menu_id: null, menu_nm: '스마트HACCP', menu_url: null, sort_order: 12, depth: 1 },
+  { menu_id: 1201, parent_menu_id: 12, menu_nm: '수신 모니터링', menu_url: '/haccp/monitoring', sort_order: 1, depth: 2 },
 ];
 
 // ═══════════════════════════════════════════════════════════
@@ -299,6 +303,8 @@ const permMatrix: Record<number, Record<string, string>> = {
   10: { SYS_ADMIN: 'R', PLANT_MGR: 'R', PROD_MGR: 'R', PROD_WORKER: 'R', QC_MGR: 'R', QC_INSPECTOR: 'R', MAINT_MGR: 'R', MAINT_WORKER: 'R', MAT_MGR: 'R', VIEWER: 'R', MES_USER: 'R' },
   // 시스템관리
   11: { SYS_ADMIN: 'CRUD', PLANT_MGR: 'R', PROD_MGR: '', PROD_WORKER: '', QC_MGR: '', QC_INSPECTOR: '', MAINT_MGR: '', MAINT_WORKER: '', MAT_MGR: '', VIEWER: '' },
+  // 스마트HACCP — 품질(CCP) 관리자·회사 통합실무자 CRUD, 공장장·검사원·조회자 R
+  12: { SYS_ADMIN: 'CRUD', PLANT_MGR: 'R', PROD_MGR: '', PROD_WORKER: '', QC_MGR: 'CRUD', QC_INSPECTOR: 'R', MAINT_MGR: '', MAINT_WORKER: '', MAT_MGR: '', VIEWER: 'R', MES_USER: 'CRUD' },
 };
 
 // ═══════════════════════════════════════════════════════════
@@ -663,7 +669,7 @@ async function main() {
       create: { menu_id: m.menu_id, parent_menu_id: m.parent_menu_id, menu_nm: m.menu_nm, menu_url: m.menu_url, sort_order: m.sort_order, depth: m.depth, create_by: 'SYSTEM' },
     });
   }
-  console.log(`✅ 메뉴: ${menus.length}개 (대메뉴 11 + 하위메뉴 ${menus.length - 11})`);
+  console.log(`✅ 메뉴: ${menus.length}개 (대메뉴 12 + 하위메뉴 ${menus.length - 12})`);
 
   // --- 역할-메뉴 권한 ---
   let roleMenuCount = 0;
