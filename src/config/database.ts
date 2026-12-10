@@ -13,7 +13,7 @@ const basePrisma = new PrismaClient({
 
 // ─────────────────────────────────────────────────────────────
 // 멀티테넌시 자동 필터 (스펙 D-1/D-6)
-// 테넌트 대상 49개 모델 화이트리스트 — schema.prisma와 1:1 유지
+// 테넌트 대상 58개 모델 화이트리스트 — schema.prisma와 1:1 유지
 // ─────────────────────────────────────────────────────────────
 export const TENANT_MODELS = new Set([
   // 공장 — company_cd 보유. 격리 대상에 포함 (타사 plant_cd 참조 차단)
@@ -32,6 +32,9 @@ export const TENANT_MODELS = new Set([
   // 시스템 9
   'TbNumbering', 'TbFile', 'TbAuditLog', 'TbNotification', 'TbNotiRule',
   'TbBatchLog', 'TbNotice', 'TbSysSetting', 'TbDataHistory',
+  // 스마트HACCP 9 (foodly-BE#4)
+  'TbHaccpAgent', 'TbHaccpSensor', 'TbHaccpMeasurement', 'TbHaccpConfig', 'TbHaccpInfra',
+  'TbHaccpLimitDtl', 'TbHaccpProduct', 'TbHaccpProcess', 'TbHaccpApiLog',
 ]);
 
 const READ_WHERE_OPS = new Set([

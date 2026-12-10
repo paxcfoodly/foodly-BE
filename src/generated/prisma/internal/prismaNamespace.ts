@@ -440,7 +440,16 @@ export const ModelName = {
   TbBatchLog: 'TbBatchLog',
   TbNotice: 'TbNotice',
   TbSysSetting: 'TbSysSetting',
-  TbDataHistory: 'TbDataHistory'
+  TbDataHistory: 'TbDataHistory',
+  TbHaccpAgent: 'TbHaccpAgent',
+  TbHaccpSensor: 'TbHaccpSensor',
+  TbHaccpMeasurement: 'TbHaccpMeasurement',
+  TbHaccpConfig: 'TbHaccpConfig',
+  TbHaccpInfra: 'TbHaccpInfra',
+  TbHaccpLimitDtl: 'TbHaccpLimitDtl',
+  TbHaccpProduct: 'TbHaccpProduct',
+  TbHaccpProcess: 'TbHaccpProcess',
+  TbHaccpApiLog: 'TbHaccpApiLog'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -456,7 +465,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "tbCompany" | "tbPlant" | "tbWorkshop" | "tbItem" | "tbBom" | "tbProcess" | "tbRouting" | "tbEquipment" | "tbEquipProcess" | "tbMold" | "tbWorker" | "tbWorkerSkill" | "tbCustomer" | "tbInspectStd" | "tbWarehouse" | "tbDemand" | "tbProdPlan" | "tbWorkOrder" | "tbWoProcess" | "tbWoWorker" | "tbProdResult" | "tbLot" | "tbLotHistory" | "tbMaterialInput" | "tbMaterialIssue" | "tbMaterialIssueDtl" | "tbInspectResult" | "tbInspectResultDtl" | "tbDefect" | "tbDefectDispose" | "tbEquipStatus" | "tbMaintPlan" | "tbMaintPlanDtl" | "tbMaintResult" | "tbMaintResultDtl" | "tbInventory" | "tbInventoryTx" | "tbInventoryAdjust" | "tbShipment" | "tbShipmentDtl" | "tbIncoming" | "tbIncomingDtl" | "tbUser" | "tbRole" | "tbMenu" | "tbRoleMenu" | "tbCommonCodeGrp" | "tbCommonCode" | "tbNumbering" | "tbFile" | "tbAuditLog" | "tbNotification" | "tbNotiRule" | "tbBatchLog" | "tbNotice" | "tbSysSetting" | "tbDataHistory"
+    modelProps: "tbCompany" | "tbPlant" | "tbWorkshop" | "tbItem" | "tbBom" | "tbProcess" | "tbRouting" | "tbEquipment" | "tbEquipProcess" | "tbMold" | "tbWorker" | "tbWorkerSkill" | "tbCustomer" | "tbInspectStd" | "tbWarehouse" | "tbDemand" | "tbProdPlan" | "tbWorkOrder" | "tbWoProcess" | "tbWoWorker" | "tbProdResult" | "tbLot" | "tbLotHistory" | "tbMaterialInput" | "tbMaterialIssue" | "tbMaterialIssueDtl" | "tbInspectResult" | "tbInspectResultDtl" | "tbDefect" | "tbDefectDispose" | "tbEquipStatus" | "tbMaintPlan" | "tbMaintPlanDtl" | "tbMaintResult" | "tbMaintResultDtl" | "tbInventory" | "tbInventoryTx" | "tbInventoryAdjust" | "tbShipment" | "tbShipmentDtl" | "tbIncoming" | "tbIncomingDtl" | "tbUser" | "tbRole" | "tbMenu" | "tbRoleMenu" | "tbCommonCodeGrp" | "tbCommonCode" | "tbNumbering" | "tbFile" | "tbAuditLog" | "tbNotification" | "tbNotiRule" | "tbBatchLog" | "tbNotice" | "tbSysSetting" | "tbDataHistory" | "tbHaccpAgent" | "tbHaccpSensor" | "tbHaccpMeasurement" | "tbHaccpConfig" | "tbHaccpInfra" | "tbHaccpLimitDtl" | "tbHaccpProduct" | "tbHaccpProcess" | "tbHaccpApiLog"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -4678,6 +4687,672 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    TbHaccpAgent: {
+      payload: Prisma.$TbHaccpAgentPayload<ExtArgs>
+      fields: Prisma.TbHaccpAgentFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.TbHaccpAgentFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpAgentPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.TbHaccpAgentFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpAgentPayload>
+        }
+        findFirst: {
+          args: Prisma.TbHaccpAgentFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpAgentPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.TbHaccpAgentFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpAgentPayload>
+        }
+        findMany: {
+          args: Prisma.TbHaccpAgentFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpAgentPayload>[]
+        }
+        create: {
+          args: Prisma.TbHaccpAgentCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpAgentPayload>
+        }
+        createMany: {
+          args: Prisma.TbHaccpAgentCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.TbHaccpAgentCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpAgentPayload>[]
+        }
+        delete: {
+          args: Prisma.TbHaccpAgentDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpAgentPayload>
+        }
+        update: {
+          args: Prisma.TbHaccpAgentUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpAgentPayload>
+        }
+        deleteMany: {
+          args: Prisma.TbHaccpAgentDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.TbHaccpAgentUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.TbHaccpAgentUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpAgentPayload>[]
+        }
+        upsert: {
+          args: Prisma.TbHaccpAgentUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpAgentPayload>
+        }
+        aggregate: {
+          args: Prisma.TbHaccpAgentAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTbHaccpAgent>
+        }
+        groupBy: {
+          args: Prisma.TbHaccpAgentGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TbHaccpAgentGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.TbHaccpAgentCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TbHaccpAgentCountAggregateOutputType> | number
+        }
+      }
+    }
+    TbHaccpSensor: {
+      payload: Prisma.$TbHaccpSensorPayload<ExtArgs>
+      fields: Prisma.TbHaccpSensorFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.TbHaccpSensorFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpSensorPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.TbHaccpSensorFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpSensorPayload>
+        }
+        findFirst: {
+          args: Prisma.TbHaccpSensorFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpSensorPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.TbHaccpSensorFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpSensorPayload>
+        }
+        findMany: {
+          args: Prisma.TbHaccpSensorFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpSensorPayload>[]
+        }
+        create: {
+          args: Prisma.TbHaccpSensorCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpSensorPayload>
+        }
+        createMany: {
+          args: Prisma.TbHaccpSensorCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.TbHaccpSensorCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpSensorPayload>[]
+        }
+        delete: {
+          args: Prisma.TbHaccpSensorDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpSensorPayload>
+        }
+        update: {
+          args: Prisma.TbHaccpSensorUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpSensorPayload>
+        }
+        deleteMany: {
+          args: Prisma.TbHaccpSensorDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.TbHaccpSensorUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.TbHaccpSensorUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpSensorPayload>[]
+        }
+        upsert: {
+          args: Prisma.TbHaccpSensorUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpSensorPayload>
+        }
+        aggregate: {
+          args: Prisma.TbHaccpSensorAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTbHaccpSensor>
+        }
+        groupBy: {
+          args: Prisma.TbHaccpSensorGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TbHaccpSensorGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.TbHaccpSensorCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TbHaccpSensorCountAggregateOutputType> | number
+        }
+      }
+    }
+    TbHaccpMeasurement: {
+      payload: Prisma.$TbHaccpMeasurementPayload<ExtArgs>
+      fields: Prisma.TbHaccpMeasurementFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.TbHaccpMeasurementFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpMeasurementPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.TbHaccpMeasurementFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpMeasurementPayload>
+        }
+        findFirst: {
+          args: Prisma.TbHaccpMeasurementFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpMeasurementPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.TbHaccpMeasurementFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpMeasurementPayload>
+        }
+        findMany: {
+          args: Prisma.TbHaccpMeasurementFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpMeasurementPayload>[]
+        }
+        create: {
+          args: Prisma.TbHaccpMeasurementCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpMeasurementPayload>
+        }
+        createMany: {
+          args: Prisma.TbHaccpMeasurementCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.TbHaccpMeasurementCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpMeasurementPayload>[]
+        }
+        delete: {
+          args: Prisma.TbHaccpMeasurementDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpMeasurementPayload>
+        }
+        update: {
+          args: Prisma.TbHaccpMeasurementUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpMeasurementPayload>
+        }
+        deleteMany: {
+          args: Prisma.TbHaccpMeasurementDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.TbHaccpMeasurementUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.TbHaccpMeasurementUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpMeasurementPayload>[]
+        }
+        upsert: {
+          args: Prisma.TbHaccpMeasurementUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpMeasurementPayload>
+        }
+        aggregate: {
+          args: Prisma.TbHaccpMeasurementAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTbHaccpMeasurement>
+        }
+        groupBy: {
+          args: Prisma.TbHaccpMeasurementGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TbHaccpMeasurementGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.TbHaccpMeasurementCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TbHaccpMeasurementCountAggregateOutputType> | number
+        }
+      }
+    }
+    TbHaccpConfig: {
+      payload: Prisma.$TbHaccpConfigPayload<ExtArgs>
+      fields: Prisma.TbHaccpConfigFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.TbHaccpConfigFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpConfigPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.TbHaccpConfigFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpConfigPayload>
+        }
+        findFirst: {
+          args: Prisma.TbHaccpConfigFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpConfigPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.TbHaccpConfigFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpConfigPayload>
+        }
+        findMany: {
+          args: Prisma.TbHaccpConfigFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpConfigPayload>[]
+        }
+        create: {
+          args: Prisma.TbHaccpConfigCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpConfigPayload>
+        }
+        createMany: {
+          args: Prisma.TbHaccpConfigCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.TbHaccpConfigCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpConfigPayload>[]
+        }
+        delete: {
+          args: Prisma.TbHaccpConfigDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpConfigPayload>
+        }
+        update: {
+          args: Prisma.TbHaccpConfigUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpConfigPayload>
+        }
+        deleteMany: {
+          args: Prisma.TbHaccpConfigDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.TbHaccpConfigUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.TbHaccpConfigUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpConfigPayload>[]
+        }
+        upsert: {
+          args: Prisma.TbHaccpConfigUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpConfigPayload>
+        }
+        aggregate: {
+          args: Prisma.TbHaccpConfigAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTbHaccpConfig>
+        }
+        groupBy: {
+          args: Prisma.TbHaccpConfigGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TbHaccpConfigGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.TbHaccpConfigCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TbHaccpConfigCountAggregateOutputType> | number
+        }
+      }
+    }
+    TbHaccpInfra: {
+      payload: Prisma.$TbHaccpInfraPayload<ExtArgs>
+      fields: Prisma.TbHaccpInfraFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.TbHaccpInfraFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpInfraPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.TbHaccpInfraFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpInfraPayload>
+        }
+        findFirst: {
+          args: Prisma.TbHaccpInfraFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpInfraPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.TbHaccpInfraFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpInfraPayload>
+        }
+        findMany: {
+          args: Prisma.TbHaccpInfraFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpInfraPayload>[]
+        }
+        create: {
+          args: Prisma.TbHaccpInfraCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpInfraPayload>
+        }
+        createMany: {
+          args: Prisma.TbHaccpInfraCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.TbHaccpInfraCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpInfraPayload>[]
+        }
+        delete: {
+          args: Prisma.TbHaccpInfraDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpInfraPayload>
+        }
+        update: {
+          args: Prisma.TbHaccpInfraUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpInfraPayload>
+        }
+        deleteMany: {
+          args: Prisma.TbHaccpInfraDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.TbHaccpInfraUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.TbHaccpInfraUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpInfraPayload>[]
+        }
+        upsert: {
+          args: Prisma.TbHaccpInfraUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpInfraPayload>
+        }
+        aggregate: {
+          args: Prisma.TbHaccpInfraAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTbHaccpInfra>
+        }
+        groupBy: {
+          args: Prisma.TbHaccpInfraGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TbHaccpInfraGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.TbHaccpInfraCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TbHaccpInfraCountAggregateOutputType> | number
+        }
+      }
+    }
+    TbHaccpLimitDtl: {
+      payload: Prisma.$TbHaccpLimitDtlPayload<ExtArgs>
+      fields: Prisma.TbHaccpLimitDtlFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.TbHaccpLimitDtlFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpLimitDtlPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.TbHaccpLimitDtlFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpLimitDtlPayload>
+        }
+        findFirst: {
+          args: Prisma.TbHaccpLimitDtlFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpLimitDtlPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.TbHaccpLimitDtlFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpLimitDtlPayload>
+        }
+        findMany: {
+          args: Prisma.TbHaccpLimitDtlFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpLimitDtlPayload>[]
+        }
+        create: {
+          args: Prisma.TbHaccpLimitDtlCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpLimitDtlPayload>
+        }
+        createMany: {
+          args: Prisma.TbHaccpLimitDtlCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.TbHaccpLimitDtlCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpLimitDtlPayload>[]
+        }
+        delete: {
+          args: Prisma.TbHaccpLimitDtlDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpLimitDtlPayload>
+        }
+        update: {
+          args: Prisma.TbHaccpLimitDtlUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpLimitDtlPayload>
+        }
+        deleteMany: {
+          args: Prisma.TbHaccpLimitDtlDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.TbHaccpLimitDtlUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.TbHaccpLimitDtlUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpLimitDtlPayload>[]
+        }
+        upsert: {
+          args: Prisma.TbHaccpLimitDtlUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpLimitDtlPayload>
+        }
+        aggregate: {
+          args: Prisma.TbHaccpLimitDtlAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTbHaccpLimitDtl>
+        }
+        groupBy: {
+          args: Prisma.TbHaccpLimitDtlGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TbHaccpLimitDtlGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.TbHaccpLimitDtlCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TbHaccpLimitDtlCountAggregateOutputType> | number
+        }
+      }
+    }
+    TbHaccpProduct: {
+      payload: Prisma.$TbHaccpProductPayload<ExtArgs>
+      fields: Prisma.TbHaccpProductFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.TbHaccpProductFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpProductPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.TbHaccpProductFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpProductPayload>
+        }
+        findFirst: {
+          args: Prisma.TbHaccpProductFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpProductPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.TbHaccpProductFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpProductPayload>
+        }
+        findMany: {
+          args: Prisma.TbHaccpProductFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpProductPayload>[]
+        }
+        create: {
+          args: Prisma.TbHaccpProductCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpProductPayload>
+        }
+        createMany: {
+          args: Prisma.TbHaccpProductCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.TbHaccpProductCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpProductPayload>[]
+        }
+        delete: {
+          args: Prisma.TbHaccpProductDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpProductPayload>
+        }
+        update: {
+          args: Prisma.TbHaccpProductUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpProductPayload>
+        }
+        deleteMany: {
+          args: Prisma.TbHaccpProductDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.TbHaccpProductUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.TbHaccpProductUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpProductPayload>[]
+        }
+        upsert: {
+          args: Prisma.TbHaccpProductUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpProductPayload>
+        }
+        aggregate: {
+          args: Prisma.TbHaccpProductAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTbHaccpProduct>
+        }
+        groupBy: {
+          args: Prisma.TbHaccpProductGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TbHaccpProductGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.TbHaccpProductCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TbHaccpProductCountAggregateOutputType> | number
+        }
+      }
+    }
+    TbHaccpProcess: {
+      payload: Prisma.$TbHaccpProcessPayload<ExtArgs>
+      fields: Prisma.TbHaccpProcessFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.TbHaccpProcessFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpProcessPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.TbHaccpProcessFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpProcessPayload>
+        }
+        findFirst: {
+          args: Prisma.TbHaccpProcessFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpProcessPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.TbHaccpProcessFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpProcessPayload>
+        }
+        findMany: {
+          args: Prisma.TbHaccpProcessFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpProcessPayload>[]
+        }
+        create: {
+          args: Prisma.TbHaccpProcessCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpProcessPayload>
+        }
+        createMany: {
+          args: Prisma.TbHaccpProcessCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.TbHaccpProcessCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpProcessPayload>[]
+        }
+        delete: {
+          args: Prisma.TbHaccpProcessDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpProcessPayload>
+        }
+        update: {
+          args: Prisma.TbHaccpProcessUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpProcessPayload>
+        }
+        deleteMany: {
+          args: Prisma.TbHaccpProcessDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.TbHaccpProcessUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.TbHaccpProcessUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpProcessPayload>[]
+        }
+        upsert: {
+          args: Prisma.TbHaccpProcessUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpProcessPayload>
+        }
+        aggregate: {
+          args: Prisma.TbHaccpProcessAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTbHaccpProcess>
+        }
+        groupBy: {
+          args: Prisma.TbHaccpProcessGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TbHaccpProcessGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.TbHaccpProcessCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TbHaccpProcessCountAggregateOutputType> | number
+        }
+      }
+    }
+    TbHaccpApiLog: {
+      payload: Prisma.$TbHaccpApiLogPayload<ExtArgs>
+      fields: Prisma.TbHaccpApiLogFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.TbHaccpApiLogFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpApiLogPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.TbHaccpApiLogFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpApiLogPayload>
+        }
+        findFirst: {
+          args: Prisma.TbHaccpApiLogFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpApiLogPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.TbHaccpApiLogFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpApiLogPayload>
+        }
+        findMany: {
+          args: Prisma.TbHaccpApiLogFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpApiLogPayload>[]
+        }
+        create: {
+          args: Prisma.TbHaccpApiLogCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpApiLogPayload>
+        }
+        createMany: {
+          args: Prisma.TbHaccpApiLogCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.TbHaccpApiLogCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpApiLogPayload>[]
+        }
+        delete: {
+          args: Prisma.TbHaccpApiLogDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpApiLogPayload>
+        }
+        update: {
+          args: Prisma.TbHaccpApiLogUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpApiLogPayload>
+        }
+        deleteMany: {
+          args: Prisma.TbHaccpApiLogDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.TbHaccpApiLogUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.TbHaccpApiLogUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpApiLogPayload>[]
+        }
+        upsert: {
+          args: Prisma.TbHaccpApiLogUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TbHaccpApiLogPayload>
+        }
+        aggregate: {
+          args: Prisma.TbHaccpApiLogAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTbHaccpApiLog>
+        }
+        groupBy: {
+          args: Prisma.TbHaccpApiLogGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TbHaccpApiLogGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.TbHaccpApiLogCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TbHaccpApiLogCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -5699,6 +6374,196 @@ export const TbDataHistoryScalarFieldEnum = {
 export type TbDataHistoryScalarFieldEnum = (typeof TbDataHistoryScalarFieldEnum)[keyof typeof TbDataHistoryScalarFieldEnum]
 
 
+export const TbHaccpAgentScalarFieldEnum = {
+  company_cd: 'company_cd',
+  agent_id: 'agent_id',
+  agent_nm: 'agent_nm',
+  key_hash: 'key_hash',
+  key_prefix: 'key_prefix',
+  use_yn: 'use_yn',
+  last_seen_dt: 'last_seen_dt',
+  last_ip: 'last_ip',
+  agent_ver: 'agent_ver',
+  create_by: 'create_by',
+  create_dt: 'create_dt',
+  update_by: 'update_by',
+  update_dt: 'update_dt'
+} as const
+
+export type TbHaccpAgentScalarFieldEnum = (typeof TbHaccpAgentScalarFieldEnum)[keyof typeof TbHaccpAgentScalarFieldEnum]
+
+
+export const TbHaccpSensorScalarFieldEnum = {
+  company_cd: 'company_cd',
+  sensor_seq: 'sensor_seq',
+  sensor_id: 'sensor_id',
+  agent_id: 'agent_id',
+  infra_id: 'infra_id',
+  limit_crtr_artcl_cd: 'limit_crtr_artcl_cd',
+  map_status: 'map_status',
+  last_value: 'last_value',
+  last_measured_dt: 'last_measured_dt',
+  last_received_dt: 'last_received_dt',
+  create_by: 'create_by',
+  create_dt: 'create_dt',
+  update_by: 'update_by',
+  update_dt: 'update_dt'
+} as const
+
+export type TbHaccpSensorScalarFieldEnum = (typeof TbHaccpSensorScalarFieldEnum)[keyof typeof TbHaccpSensorScalarFieldEnum]
+
+
+export const TbHaccpMeasurementScalarFieldEnum = {
+  company_cd: 'company_cd',
+  meas_id: 'meas_id',
+  agent_id: 'agent_id',
+  sensor_id: 'sensor_id',
+  client_msg_id: 'client_msg_id',
+  msrmt_vl: 'msrmt_vl',
+  measured_dt: 'measured_dt',
+  received_dt: 'received_dt',
+  infra_id: 'infra_id',
+  limit_crtr_artcl_cd: 'limit_crtr_artcl_cd',
+  process_id: 'process_id',
+  send_status: 'send_status',
+  retry_cnt: 'retry_cnt',
+  next_retry_dt: 'next_retry_dt',
+  last_error: 'last_error',
+  infra_data_no: 'infra_data_no',
+  brkw_yn: 'brkw_yn',
+  sent_dt: 'sent_dt',
+  imvct_cn: 'imvct_cn',
+  imvct_status: 'imvct_status',
+  imvct_by: 'imvct_by',
+  imvct_dt: 'imvct_dt',
+  update_dt: 'update_dt'
+} as const
+
+export type TbHaccpMeasurementScalarFieldEnum = (typeof TbHaccpMeasurementScalarFieldEnum)[keyof typeof TbHaccpMeasurementScalarFieldEnum]
+
+
+export const TbHaccpConfigScalarFieldEnum = {
+  company_cd: 'company_cd',
+  lcpmt_no: 'lcpmt_no',
+  api_key_enc: 'api_key_enc',
+  api_env: 'api_env',
+  use_yn: 'use_yn',
+  idle_timeout_min: 'idle_timeout_min',
+  last_sync_dt: 'last_sync_dt',
+  last_test_dt: 'last_test_dt',
+  last_test_ok: 'last_test_ok',
+  create_by: 'create_by',
+  create_dt: 'create_dt',
+  update_by: 'update_by',
+  update_dt: 'update_dt'
+} as const
+
+export type TbHaccpConfigScalarFieldEnum = (typeof TbHaccpConfigScalarFieldEnum)[keyof typeof TbHaccpConfigScalarFieldEnum]
+
+
+export const TbHaccpInfraScalarFieldEnum = {
+  company_cd: 'company_cd',
+  infra_id: 'infra_id',
+  infra_nm: 'infra_nm',
+  wkplc_nm: 'wkplc_nm',
+  ccp_type_cd: 'ccp_type_cd',
+  ccp_type_nm: 'ccp_type_nm',
+  infra_oprtng_yn: 'infra_oprtng_yn',
+  active_yn: 'active_yn',
+  limit_crtr_no: 'limit_crtr_no',
+  default_prdct_id: 'default_prdct_id',
+  idle_timeout_min: 'idle_timeout_min',
+  equip_cd: 'equip_cd',
+  synced_dt: 'synced_dt',
+  create_by: 'create_by',
+  create_dt: 'create_dt',
+  update_by: 'update_by',
+  update_dt: 'update_dt'
+} as const
+
+export type TbHaccpInfraScalarFieldEnum = (typeof TbHaccpInfraScalarFieldEnum)[keyof typeof TbHaccpInfraScalarFieldEnum]
+
+
+export const TbHaccpLimitDtlScalarFieldEnum = {
+  company_cd: 'company_cd',
+  limit_crtr_no: 'limit_crtr_no',
+  limit_crtr_artcl_cd: 'limit_crtr_artcl_cd',
+  limit_crtr_nm: 'limit_crtr_nm',
+  ccp_type_cd: 'ccp_type_cd',
+  rcd_drec_nm: 'rcd_drec_nm',
+  artcl_nm: 'artcl_nm',
+  infra_id: 'infra_id',
+  min_vl: 'min_vl',
+  max_vl: 'max_vl',
+  unit_nm: 'unit_nm',
+  event_yn: 'event_yn',
+  limit_crtr_yn: 'limit_crtr_yn',
+  active_yn: 'active_yn',
+  synced_dt: 'synced_dt',
+  create_by: 'create_by',
+  create_dt: 'create_dt',
+  update_by: 'update_by',
+  update_dt: 'update_dt'
+} as const
+
+export type TbHaccpLimitDtlScalarFieldEnum = (typeof TbHaccpLimitDtlScalarFieldEnum)[keyof typeof TbHaccpLimitDtlScalarFieldEnum]
+
+
+export const TbHaccpProductScalarFieldEnum = {
+  company_cd: 'company_cd',
+  prdct_id: 'prdct_id',
+  prdct_nm: 'prdct_nm',
+  prdct_type_nm: 'prdct_type_nm',
+  item_cd: 'item_cd',
+  active_yn: 'active_yn',
+  synced_dt: 'synced_dt',
+  create_by: 'create_by',
+  create_dt: 'create_dt',
+  update_by: 'update_by',
+  update_dt: 'update_dt'
+} as const
+
+export type TbHaccpProductScalarFieldEnum = (typeof TbHaccpProductScalarFieldEnum)[keyof typeof TbHaccpProductScalarFieldEnum]
+
+
+export const TbHaccpProcessScalarFieldEnum = {
+  company_cd: 'company_cd',
+  process_id: 'process_id',
+  infra_id: 'infra_id',
+  limit_crtr_no: 'limit_crtr_no',
+  prdct_id: 'prdct_id',
+  procs_data_no: 'procs_data_no',
+  status: 'status',
+  start_mode: 'start_mode',
+  end_mode: 'end_mode',
+  start_dt: 'start_dt',
+  end_dt: 'end_dt',
+  last_data_dt: 'last_data_dt',
+  start_by: 'start_by',
+  end_by: 'end_by',
+  error_msg: 'error_msg',
+  create_dt: 'create_dt',
+  update_dt: 'update_dt'
+} as const
+
+export type TbHaccpProcessScalarFieldEnum = (typeof TbHaccpProcessScalarFieldEnum)[keyof typeof TbHaccpProcessScalarFieldEnum]
+
+
+export const TbHaccpApiLogScalarFieldEnum = {
+  company_cd: 'company_cd',
+  log_id: 'log_id',
+  endpoint: 'endpoint',
+  req_params: 'req_params',
+  http_status: 'http_status',
+  resp_body: 'resp_body',
+  success_yn: 'success_yn',
+  duration_ms: 'duration_ms',
+  create_dt: 'create_dt'
+} as const
+
+export type TbHaccpApiLogScalarFieldEnum = (typeof TbHaccpApiLogScalarFieldEnum)[keyof typeof TbHaccpApiLogScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -5713,6 +6578,13 @@ export const NullableJsonNullValueInput = {
 } as const
 
 export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
+
+
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
 export const QueryMode = {
@@ -5813,6 +6685,20 @@ export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'J
  * Reference to a field of type 'QueryMode'
  */
 export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
+    
+
+
+/**
+ * Reference to a field of type 'BigInt'
+ */
+export type BigIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BigInt'>
+    
+
+
+/**
+ * Reference to a field of type 'BigInt[]'
+ */
+export type ListBigIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BigInt[]'>
     
 
 
@@ -5981,6 +6867,15 @@ export type GlobalOmitConfig = {
   tbNotice?: Prisma.TbNoticeOmit
   tbSysSetting?: Prisma.TbSysSettingOmit
   tbDataHistory?: Prisma.TbDataHistoryOmit
+  tbHaccpAgent?: Prisma.TbHaccpAgentOmit
+  tbHaccpSensor?: Prisma.TbHaccpSensorOmit
+  tbHaccpMeasurement?: Prisma.TbHaccpMeasurementOmit
+  tbHaccpConfig?: Prisma.TbHaccpConfigOmit
+  tbHaccpInfra?: Prisma.TbHaccpInfraOmit
+  tbHaccpLimitDtl?: Prisma.TbHaccpLimitDtlOmit
+  tbHaccpProduct?: Prisma.TbHaccpProductOmit
+  tbHaccpProcess?: Prisma.TbHaccpProcessOmit
+  tbHaccpApiLog?: Prisma.TbHaccpApiLogOmit
 }
 
 /* Types for Logging */

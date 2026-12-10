@@ -302,3 +302,48 @@ export type TbSysSetting = Prisma.TbSysSettingModel
  * 
  */
 export type TbDataHistory = Prisma.TbDataHistoryModel
+/**
+ * Model TbHaccpAgent
+ * 
+ */
+export type TbHaccpAgent = Prisma.TbHaccpAgentModel
+/**
+ * Model TbHaccpSensor
+ * 
+ */
+export type TbHaccpSensor = Prisma.TbHaccpSensorModel
+/**
+ * Model TbHaccpMeasurement
+ * 
+ */
+export type TbHaccpMeasurement = Prisma.TbHaccpMeasurementModel
+/**
+ * Model TbHaccpConfig
+ * 
+ */
+export type TbHaccpConfig = Prisma.TbHaccpConfigModel
+/**
+ * Model TbHaccpInfra
+ * 
+ */
+export type TbHaccpInfra = Prisma.TbHaccpInfraModel
+/**
+ * Model TbHaccpLimitDtl
+ * 
+ */
+export type TbHaccpLimitDtl = Prisma.TbHaccpLimitDtlModel
+/**
+ * Model TbHaccpProduct
+ * 
+ */
+export type TbHaccpProduct = Prisma.TbHaccpProductModel
+/**
+ * Model TbHaccpProcess
+ * 
+ */
+export type TbHaccpProcess = Prisma.TbHaccpProcessModel
+/**
+ * Model TbHaccpApiLog
+ * 
+ */
+export type TbHaccpApiLog = Prisma.TbHaccpApiLogModel

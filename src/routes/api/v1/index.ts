@@ -41,6 +41,7 @@ import demandsRouter from './demands';
 import settingsRouter from './settings';
 import notiRulesRouter from './notiRules';
 import notificationsRouter from './notifications';
+import haccpRouter from './haccp';
 
 const v1Router = Router();
 
@@ -115,5 +116,6 @@ v1Router.use('/demands', demandsRouter);
 v1Router.use('/settings', settingsRouter);
 v1Router.use('/noti-rules', notiRulesRouter);
 v1Router.use('/notifications', notificationsRouter);
+v1Router.use('/haccp', haccpRouter);
 
 export default v1Router;

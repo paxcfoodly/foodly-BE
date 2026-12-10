@@ -1615,3 +1615,224 @@ model TbDataHistory {
   @@index([company_cd])
   @@map("tb_data_history")
 }
+
+// ════════════════════════════════════════════════════════════
+// 스마트HACCP 연동 (foodly-BE#4) — 엣지 에이전트 수집 + 인증원 해썹기록관리 전송
+// 운영 적용 SQL: prisma/migrations-tenant/20261211_haccp.sql (부분 유니크 인덱스는 SQL에만 존재)
+// ════════════════════════════════════════════════════════════
+
+// 엣지 에이전트 (수집업체 설치 프로그램) — 키는 sha256 해시만 저장
+model TbHaccpAgent {
+  company_cd   String    @default("") @db.VarChar(20) // 테넌트 키 — 확장이 주입, DB CHECK로 빈값 차단
+  agent_id     Int       @id @default(autoincrement())
+  agent_nm     String    @db.VarChar(100)
+  key_hash     String    @unique @db.Char(64)
+  key_prefix   String    @db.VarChar(8)
+  use_yn       String    @default("Y") @db.Char(1)
+  last_seen_dt DateTime? @db.Timestamptz(3)
+  last_ip      String?   @db.VarChar(45)
+  agent_ver    String?   @db.VarChar(30)
+
+  create_by String?  @db.VarChar(50)
+  create_dt DateTime @default(now()) @db.Timestamptz(3)
+  update_by String?  @db.VarChar(50)
+  update_dt DateTime @updatedAt @db.Timestamptz(3)
+
+  sensors TbHaccpSensor[]
+
+  @@index([company_cd, create_dt])
+  @@map("tb_haccp_agent")
+}
+
+// 센서 — 처음 보는 sensor_id는 UNMAPPED로 자동 등록, 매핑 후 MAPPED
+model TbHaccpSensor {
+  company_cd          String    @default("") @db.VarChar(20)
+  sensor_seq          Int       @id @default(autoincrement())
+  sensor_id           String    @db.VarChar(100)
+  agent_id            Int
+  infra_id            String?   @db.VarChar(30)
+  limit_crtr_artcl_cd String?   @db.VarChar(30)
+  map_status          String    @default("UNMAPPED") @db.VarChar(10) // UNMAPPED | MAPPED | DISABLED
+  last_value          String?   @db.VarChar(50)
+  last_measured_dt    DateTime? @db.Timestamptz(3)
+  last_received_dt    DateTime? @db.Timestamptz(3)
+
+  create_by String?  @db.VarChar(50)
+  create_dt DateTime @default(now()) @db.Timestamptz(3)
+  update_by String?  @db.VarChar(50)
+  update_dt DateTime @updatedAt @db.Timestamptz(3)
+
+  agent TbHaccpAgent @relation(fields: [agent_id], references: [agent_id])
+
+  @@unique([company_cd, sensor_id])
+  @@index([company_cd, map_status])
+  @@map("tb_haccp_sensor")
+}
+
+// 측정값 원본 + 전송 상태
+model TbHaccpMeasurement {
+  company_cd          String    @default("") @db.VarChar(20)
+  meas_id             BigInt    @id @default(autoincrement())
+  agent_id            Int
+  sensor_id           String    @db.VarChar(100)
+  client_msg_id       String?   @db.VarChar(100)
+  msrmt_vl            String    @db.VarChar(50)
+  measured_dt         DateTime  @db.Timestamptz(3)
+  received_dt         DateTime  @default(now()) @db.Timestamptz(3)
+  infra_id            String?   @db.VarChar(30) // 수신 시점 매핑 스냅샷
+  limit_crtr_artcl_cd String?   @db.VarChar(30)
+  process_id          Int?
+  send_status         String    @db.VarChar(10) // UNMAPPED | PENDING | SENT | FAILED
+  retry_cnt           Int       @default(0)
+  next_retry_dt       DateTime? @db.Timestamptz(3)
+  last_error          String?   @db.VarChar(500)
+  infra_data_no       String?   @db.VarChar(30)
+  brkw_yn             String?   @db.Char(1)
+  sent_dt             DateTime? @db.Timestamptz(3)
+  imvct_cn            String?   @db.VarChar(1000)
+  imvct_status        String    @default("NONE") @db.VarChar(10) // NONE | PENDING | SENT | FAILED
+  imvct_by            String?   @db.VarChar(50)
+  imvct_dt            DateTime? @db.Timestamptz(3)
+  update_dt           DateTime  @updatedAt @db.Timestamptz(3)
+
+  @@unique([company_cd, agent_id, client_msg_id])
+  @@index([company_cd, send_status, next_retry_dt])
+  @@index([company_cd, infra_id, measured_dt])
+  @@index([company_cd, sensor_id, measured_dt])
+  @@index([company_cd, received_dt])
+  @@map("tb_haccp_measurement")
+}
+
+// 회사별 인증원 연동 설정 (API 키는 AES-256-GCM 암호문)
+model TbHaccpConfig {
+  company_cd       String    @id @db.VarChar(20)
+  lcpmt_no         String    @db.VarChar(20)
+  api_key_enc      String    @db.Text
+  api_env          String    @default("TEST") @db.VarChar(10) // TEST | PROD
+  use_yn           String    @default("N") @db.Char(1)
+  idle_timeout_min Int       @default(10)
+  last_sync_dt     DateTime? @db.Timestamptz(3)
+  last_test_dt     DateTime? @db.Timestamptz(3)
+  last_test_ok     String?   @db.Char(1)
+
+  create_by String?  @db.VarChar(50)
+  create_dt DateTime @default(now()) @db.Timestamptz(3)
+  update_by String?  @db.VarChar(50)
+  update_dt DateTime @updatedAt @db.Timestamptz(3)
+
+  @@map("tb_haccp_config")
+}
+
+// 해썹 설비 복사본 + 공정 설정
+model TbHaccpInfra {
+  company_cd       String    @default("") @db.VarChar(20)
+  infra_id         String    @db.VarChar(30)
+  infra_nm         String?   @db.VarChar(100)
+  wkplc_nm         String?   @db.VarChar(100)
+  ccp_type_cd      String?   @db.VarChar(10)
+  ccp_type_nm      String?   @db.VarChar(50)
+  infra_oprtng_yn  String?   @db.Char(1)
+  active_yn        String    @default("Y") @db.Char(1)
+  limit_crtr_no    String?   @db.VarChar(30)
+  default_prdct_id String?   @db.VarChar(30)
+  idle_timeout_min Int?
+  equip_cd         String?   @db.VarChar(20)
+  synced_dt        DateTime? @db.Timestamptz(3)
+
+  create_by String?  @db.VarChar(50)
+  create_dt DateTime @default(now()) @db.Timestamptz(3)
+  update_by String?  @db.VarChar(50)
+  update_dt DateTime @updatedAt @db.Timestamptz(3)
+
+  @@id([company_cd, infra_id])
+  @@map("tb_haccp_infra")
+}
+
+// 해썹 한계기준 상세 복사본
+model TbHaccpLimitDtl {
+  company_cd          String    @default("") @db.VarChar(20)
+  limit_crtr_no       String    @db.VarChar(30)
+  limit_crtr_artcl_cd String    @db.VarChar(30)
+  limit_crtr_nm       String?   @db.VarChar(100)
+  ccp_type_cd         String?   @db.VarChar(10)
+  rcd_drec_nm         String?   @db.VarChar(100)
+  artcl_nm            String?   @db.VarChar(100)
+  infra_id            String?   @db.VarChar(30)
+  min_vl              Decimal?  @db.Decimal(15, 5)
+  max_vl              Decimal?  @db.Decimal(15, 5)
+  unit_nm             String?   @db.VarChar(20)
+  event_yn            String?   @db.Char(1)
+  limit_crtr_yn       String?   @db.Char(1)
+  active_yn           String    @default("Y") @db.Char(1)
+  synced_dt           DateTime? @db.Timestamptz(3)
+
+  create_by String?  @db.VarChar(50)
+  create_dt DateTime @default(now()) @db.Timestamptz(3)
+  update_by String?  @db.VarChar(50)
+  update_dt DateTime @updatedAt @db.Timestamptz(3)
+
+  @@id([company_cd, limit_crtr_no, limit_crtr_artcl_cd])
+  @@index([company_cd, infra_id])
+  @@map("tb_haccp_limit_dtl")
+}
+
+// 해썹 제품 복사본 + MES 품목 매핑
+model TbHaccpProduct {
+  company_cd    String    @default("") @db.VarChar(20)
+  prdct_id      String    @db.VarChar(30)
+  prdct_nm      String?   @db.VarChar(200)
+  prdct_type_nm String?   @db.VarChar(100)
+  item_cd       String?   @db.VarChar(30)
+  active_yn     String    @default("Y") @db.Char(1)
+  synced_dt     DateTime? @db.Timestamptz(3)
+
+  create_by String?  @db.VarChar(50)
+  create_dt DateTime @default(now()) @db.Timestamptz(3)
+  update_by String?  @db.VarChar(50)
+  update_dt DateTime @updatedAt @db.Timestamptz(3)
+
+  @@id([company_cd, prdct_id])
+  @@map("tb_haccp_product")
+}
+
+// 해썹 공정 (설비당 활성 공정 1개 — 부분 유니크 인덱스는 SQL에서 생성)
+model TbHaccpProcess {
+  company_cd    String    @default("") @db.VarChar(20)
+  process_id    Int       @id @default(autoincrement())
+  infra_id      String    @db.VarChar(30)
+  limit_crtr_no String    @db.VarChar(30)
+  prdct_id      String?   @db.VarChar(30)
+  procs_data_no String?   @db.VarChar(30)
+  status        String    @db.VarChar(10) // STARTING | RUNNING | ENDING | ENDED | FAILED
+  start_mode    String    @db.VarChar(10) // AUTO | MANUAL | ADOPTED
+  end_mode      String?   @db.VarChar(10) // AUTO_IDLE | MANUAL
+  start_dt      DateTime  @db.Timestamptz(3)
+  end_dt        DateTime? @db.Timestamptz(3)
+  last_data_dt  DateTime? @db.Timestamptz(3)
+  start_by      String?   @db.VarChar(50)
+  end_by        String?   @db.VarChar(50)
+  error_msg     String?   @db.VarChar(500)
+
+  create_dt DateTime @default(now()) @db.Timestamptz(3)
+  update_dt DateTime @updatedAt @db.Timestamptz(3)
+
+  @@index([company_cd, start_dt])
+  @@index([company_cd, infra_id, status])
+  @@map("tb_haccp_process")
+}
+
+// 인증원 API 호출 로그 (apiky_nm 마스킹)
+model TbHaccpApiLog {
+  company_cd  String   @default("") @db.VarChar(20)
+  log_id      BigInt   @id @default(autoincrement())
+  endpoint    String   @db.VarChar(100)
+  req_params  Json
+  http_status Int?
+  resp_body   String?  @db.Text
+  success_yn  String   @db.Char(1)
+  duration_ms Int?
+  create_dt   DateTime @default(now()) @db.Timestamptz(3)
+
+  @@index([company_cd, create_dt])
+  @@map("tb_haccp_api_log")
+}
