@@ -259,4 +259,21 @@ CREATE UNIQUE INDEX "ux_haccp_process_active" ON "tb_haccp_process"("company_cd"
 -- 이탈 목록 조회용 부분 인덱스
 CREATE INDEX "ix_haccp_meas_brkw" ON "tb_haccp_measurement"("company_cd", "imvct_status", "measured_dt") WHERE brkw_yn = 'Y';
 
+-- Supabase Data API(PostgREST) 노출 차단: RLS ON + 정책 없음(= anon/authenticated 전면 거부)
+-- 앱(Prisma)은 테이블 소유자 postgres(BYPASSRLS)로 접속하므로 영향 없음. 회사 격리는 Prisma 테넌트 확장이 담당.
+DO $$
+DECLARE t text;
+BEGIN
+  FOREACH t IN ARRAY ARRAY['tb_haccp_agent','tb_haccp_sensor','tb_haccp_measurement','tb_haccp_config',
+    'tb_haccp_infra','tb_haccp_limit_dtl','tb_haccp_product','tb_haccp_process','tb_haccp_api_log'] LOOP
+    EXECUTE format('ALTER TABLE %I ENABLE ROW LEVEL SECURITY', t);
+    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN
+      EXECUTE format('REVOKE ALL ON TABLE %I FROM anon', t);
+    END IF;
+    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN
+      EXECUTE format('REVOKE ALL ON TABLE %I FROM authenticated', t);
+    END IF;
+  END LOOP;
+END $$;
+
 COMMIT;
